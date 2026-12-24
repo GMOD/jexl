@@ -647,3 +647,21 @@ describe('regressions', () => {
     })
   })
 })
+
+describe('a bare __proto__', () => {
+  it('reads no inherited property, as a.__proto__ does not', () => {
+    const jexl = new Jexl()
+    expect(jexl.eval('__proto__', {})).toBeUndefined()
+    expect(jexl.eval('map([1], x => __proto__)[0]', {})).toBeUndefined()
+  })
+
+  it('reads an own property of the context', () => {
+    const context = JSON.parse('{"__proto__": 1, "constructor": 2}')
+    expect(new Jexl().eval('__proto__ + constructor', context)).toBe(3)
+  })
+
+  it('leaves an inherited constructor value readable, as any other name is', () => {
+    const context = Object.create({ constructor: 'x' })
+    expect(new Jexl().eval('constructor', context)).toBe('x')
+  })
+})

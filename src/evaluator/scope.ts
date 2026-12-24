@@ -4,7 +4,7 @@
  */
 
 import { LAMBDA } from '../collections.ts'
-import { sandboxed } from './members.ts'
+import { member, sandboxed } from './members.ts'
 
 import type { Lambda } from '../collections.ts'
 import type { Grammar } from '../grammar.ts'
@@ -89,7 +89,9 @@ export function compileName(
   const reader = grammar.variableReader?.(name)
   const read: CompiledNode = reader
     ? (ctx) => sandboxed(reader(ctx))
-    : (ctx) => sandboxed(ctx[name])
+    : name === '__proto__'
+      ? (ctx) => member(ctx, name)
+      : (ctx) => sandboxed(ctx[name])
   const fromContext: CompiledNode = scope.params
     ? (env) => read(asFrame(env).context)
     : read
