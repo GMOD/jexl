@@ -101,12 +101,15 @@ function sum(values: number[]) {
   return total
 }
 
+// NaN orders against nothing, so it sorts with the missing values
+const unordered = (value: JexlValue) => value == null || Number.isNaN(value)
+
 function ascending(a: JexlValue, b: JexlValue) {
-  return a == null
-    ? b == null
+  return unordered(a)
+    ? unordered(b)
       ? 0
       : 1
-    : b == null
+    : unordered(b)
       ? -1
       : (a as number) < (b as number)
         ? -1

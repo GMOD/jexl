@@ -665,3 +665,11 @@ describe('a bare __proto__', () => {
     expect(new Jexl().eval('constructor', context)).toBe('x')
   })
 })
+
+describe('sort with NaN', () => {
+  it('puts NaN last with the missing values', () => {
+    const jexl = new Jexl()
+    expect(jexl.eval('sort([3, 0 / 0, 1])')).toEqual([1, 3, Number.NaN])
+    expect(jexl.eval('sort([3, 0 / 0, 1], x => x)')).toEqual([1, 3, Number.NaN])
+  })
+})
