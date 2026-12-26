@@ -1,3 +1,14 @@
+## [8.0.2](https://github.com/GMOD/jexl/compare/v8.0.1...v8.0.2) (2026-12-26)
+
+### Bug Fixes
+
+- A bare __proto__ read Object.prototype, which a.__proto__ already refused ([c2f2865](https://github.com/GMOD/jexl/commit/c2f28655ac10510cbae72065bb9bdbb3615f5a8c))
+- Sort puts NaN last with the missing values ([02f4eca](https://github.com/GMOD/jexl/commit/02f4eca2c3378295fea79c54debbffb988111f71))
+
+### Documentation
+
+- Npm trust needs --allow-publish and npm 11.15 ([b34d9b8](https://github.com/GMOD/jexl/commit/b34d9b8df841d58e1d62d186655da8a82ec7955f))
+
 ## [8.0.1](https://github.com/GMOD/jexl/compare/v8.0.0...v8.0.1) (2026-11-23)
 
 ### Bug Fixes
